@@ -1,0 +1,224 @@
+/* Skweela theme animation helper utilities
+   These mirror the helper tokens used in the React app (animate-in, fade-in-0, fade-up, slide-in-from-*, zoom-in-95, etc.)
+   They are intentionally small, focused rules that rely on transform + opacity transitions
+   and a few keyframes for looping transforms.
+*/
+
+:root{
+  --skw-anim-duration: 2s;  
+  --skw-anim-ease: cubic-bezier(.2,.8,.2,1);
+}
+
+/* Entrance / exit helpers */
+.skweela-js .animate-in {
+  opacity: 0;
+  transform: translateY(20px) scale(1);
+  transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease);
+}
+.animate-in.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.animate-out {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease);
+}
+.animate-out.is-hidden {
+  opacity: 0;
+  transform: translateY(20px) scale(.98);
+}
+
+/* Fade presets (fade-in-0, fade-in-1... allow stagger use) */
+.skweela-js .fade-in-0, .skweela-js .fade-in-1, .skweela-js .fade-in-2, .skweela-js .fade-in-3 {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease);
+}
+.fade-in-0.is-visible, .fade-in-1.is-visible, .fade-in-2.is-visible, .fade-in-3.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-out-0, .fade-out-1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease);
+}
+.fade-out-0.is-hidden, .fade-out-1.is-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Fade up/down helpers */
+.skweela-js .fade-up { transform: translateY(30px); opacity: 0; transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease); }
+.fade-up.is-visible { transform: translateY(0); opacity: 1; }
+.skweela-js .fade-down { transform: translateY(-20px); opacity: 0; transition: opacity var(--skw-anim-duration) var(--skw-anim-ease), transform var(--skw-anim-duration) var(--skw-anim-ease); }
+.fade-down.is-visible { transform: translateY(0); opacity: 1; }
+
+/* Slide in / out from cardinal directions */
+.skweela-js .slide-in-from-top-2 { transform: translateY(-48px); opacity: 0; transition: transform var(--skw-anim-duration) var(--skw-anim-ease), opacity var(--skw-anim-duration) var(--skw-anim-ease); }
+.slide-in-from-top-2.is-visible { transform: translateY(0); opacity: 1; }
+.skweela-js .slide-in-from-left-52 { transform: translateX(-208px); opacity: 0; transition: transform var(--skw-anim-duration) var(--skw-anim-ease), opacity var(--skw-anim-duration) var(--skw-anim-ease); }
+.slide-in-from-left-52.is-visible { transform: translateX(0); opacity: 1; }
+.slide-out-to-right-52 { transform: translateX(0); opacity: 1; transition: transform var(--skw-anim-duration) var(--skw-anim-ease), opacity var(--skw-anim-duration) var(--skw-anim-ease); }
+.slide-out-to-right-52.is-hidden { transform: translateX(208px); opacity: 0; }
+
+/* Zoom in/out */
+.skweela-js .zoom-in-95 { transform: scale(.95); opacity: 0; transition: transform var(--skw-anim-duration) var(--skw-anim-ease), opacity var(--skw-anim-duration) var(--skw-anim-ease); }
+.zoom-in-95.is-visible { transform: scale(1); opacity: 1; }
+.zoom-out-95 { transform: scale(1); opacity: 1; transition: transform var(--skw-anim-duration) var(--skw-anim-ease), opacity var(--skw-anim-duration) var(--skw-anim-ease); }
+.zoom-out-95.is-hidden { transform: scale(.95); opacity: 0; }
+
+/* Looping transform helpers */
+@keyframes skweela-float { 0% { transform: translateY(-8px); } 50% { transform: translateY(8px); } 100% { transform: translateY(-8px); } }
+.loop-float { animation: skweela-float 4s ease-in-out infinite; }
+
+/* Image hover zoom for device/benefit pictures */
+.image-zoom-hover { transition: transform calc(var(--skw-anim-duration) + 0.2s) var(--skw-anim-ease); transform-origin: center; }
+.image-zoom-hover:hover { transform: scale(1.05); }
+.group:hover .image-zoom-hover { transform: scale(1.05); }
+
+/* Scroll indicator animation */
+@keyframes skweela-scroll { 0% { transform: translateY(0); } 50% { transform: translateY(10px); } 100% { transform: translateY(0); } }
+.scroll-dot-anim { animation: skweela-scroll 2s ease-in-out infinite; }
+
+/* Utility: helper to apply inline delay via style="--skw-delay:0.2s;" and have it honored */
+.skweela-js .animate-in, .skweela-js .fade-in-0, .skweela-js .fade-up { transition-delay: var(--skw-delay, 0s); }
+
+/* Bounce helpers used by the Why Choose section */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(-10px); }
+    50% { transform: translateY(10px); }
+  }
+  .animate-bounce-slow { animation: bounce-slow 4s ease-in-out infinite; }
+
+  @keyframes bounce-slower {
+    0%, 100% { transform: translateY(10px); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-bounce-slower { animation: bounce-slower 5s ease-in-out infinite; }
+}
+
+/* For users preferring reduced motion, ensure no continuous animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce-slow, .animate-bounce-slower, .loop-float, .scroll-dot-anim { animation: none !important; }
+}
+
+
+
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(-10px); }
+  50% { transform: translateY(10px); }
+}
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+@keyframes float-slower {
+  0%, 100% { transform: translateY(10px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-slower {
+  animation: float-slower 5s ease-in-out infinite;
+}
+
+@keyframes scroll-indicator {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.5; transform: translateY(10px); }
+}
+.animate-scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.float-y {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+.float-y-delay-1 {
+  animation: floatY 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.float-y-delay-2 {
+  animation: floatY 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Responsive helpers for mobile toggle and nav */
+/* By default the toggle button container uses .md:hidden in templates; add explicit rules
+   to ensure it is only visible on small screens and the mobile nav is hidden on md+ */
+@media (min-width: 768px) {
+  #skweela-mobile-toggle { display: none !important; }
+  #skweela-mobile-nav { display: none !important; }
+}
+
+
+
+/* Ensure main content containers preserve a readable background (white cards stay white) */
+/* Note: keep component/background colors (cards and .bg-white) intentionally unchanged so content remains readable */
+
+
+/* Floating WhatsApp FAB */
+#skweela-whatsapp-fab.skweela-whatsapp-fab {
+  position: fixed;
+  right: 1.25rem; /* ~20px */
+  bottom: 1.25rem; /* ~20px */
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #25D366, #1FAE49);
+  box-shadow: 0 10px 30px rgba(37,211,102,0.18), 0 4px 8px rgba(0,0,0,0.08);
+  z-index: 9999;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  text-decoration: none;
+}
+
+#skweela-whatsapp-fab svg { width: 26px; height: 26px; display: block; }
+
+#skweela-whatsapp-fab:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 40px rgba(37,211,102,0.22); }
+
+/* Subtle pulse for attention (prefers-reduced-motion respects) */
+@media (prefers-reduced-motion: no-preference) {
+  #skweela-whatsapp-fab::after {
+    content: '';
+    position: absolute;
+    inset: 0; /* match parent size */
+    border-radius: 9999px;
+    transform: translateZ(0);
+    box-shadow: 0 0 0 0 rgba(37,211,102,0.35);
+    animation: skweela-pulse 2.6s infinite ease-out;
+  }
+
+  @keyframes skweela-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.35); }
+    70% { box-shadow: 0 0 0 12px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+}
+
+/* Reduce footprint on very small devices */
+@media (max-width: 400px) {
+  #skweela-whatsapp-fab.skweela-whatsapp-fab { right: 0.75rem; bottom: 0.75rem; width: 48px; height: 48px; }
+}
+
+

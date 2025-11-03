@@ -1,0 +1,19 @@
+/*
+Theme Name: Skweela WP Theme (scaffold)
+Theme URI: https://example.com/skweela
+Author: Generated
+Author URI: https://example.com
+Description: A WordPress theme scaffold generated to replicate the Skweela React app. Copy the original React CSS and assets (images) into the `assets` folder as instructed in assets/README.md.
+Version: 1.0.0
+License: GPL-2.0+
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: skweela-wp-theme
+*/
+
+/* This file provides the WordPress theme header. The full styling is stored in `assets/css/index.css`.
+   Please copy `src/index.css` from the React project into `skweela-wp-theme/assets/css/index.css` (see assets/README.md).
+*/
+
+@import url("assets/css/index.css");
+/* Custom animations for floating effects */
+
