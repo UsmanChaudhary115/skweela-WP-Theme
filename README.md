@@ -1,31 +1,52 @@
-Skweela WordPress Theme (scaffold)
+# Skweela — WordPress Theme
 
-What I generated:
-- Theme scaffold in `skweela-wp-theme/` with header, footer, front-page and template-parts matching the React app's sections.
-- Template parts included: hero, portals-section, benefits-section, advantages-section, establishment-section, why-choose-section, features-grid, final-cta, newsletter.
-- Page templates: Fonctionnalites, Modules, Blog, Contact, Politique de confidentialité, Conditions générales, Demo.
+> A crisp, modern WordPress theme for product-led SaaS landing pages and marketing sites.
 
-Manual steps required:
-1. Copy CSS from the React project:
-   - Copy `c:\Users\Usman\Desktop\Skweela\src\index.css` to `skweela-wp-theme/assets/css/index.css`.
-2. Copy images:
-   - Copy the contents of `c:\Users\Usman\Desktop\Skweela\src\assets` into `skweela-wp-theme/assets/images`.
-   - Preserve filenames so template references remain valid.
-3. Install the theme in WordPress:
-   - Zip the `skweela-wp-theme` folder or place it under `wp-content/themes/`.
-   - Activate via WP Admin > Appearance > Themes.
-4. Register the Primary Menu and assign menu items matching the React navigation.
+---
 
-Notes & limitations:
-- This is a static conversion. Interactive JS features (motion animations, client-side routing) are not ported. They can be reimplemented with additional JS if desired.
-- SVG paths and some imported SVGs were inlined as placeholders. If you want exact SVG shapes, copy files from `src/imports` into the assets and update template icons.
-- For dynamic content (features, blog posts), I left placeholders and basic WP loops. You may want to create custom post types for modules, features, and more.
+## Quick overview
 
-Next steps I can do for you if you'd like:
-- Copy the CSS and assets into the theme for you (I cannot copy binary files automatically; you must copy images manually or allow upload).
-- Implement a tiny JS file to recreate some motion animations.
-- Convert more components into WP block patterns or shortcodes for dynamic editing.
+Skweela is a lightweight, static WordPress theme focused on conversion-oriented landing pages. It's organized for easy editing of sections, assets, and templates without deep WordPress knowledge.
 
-If you'd like me to continue, tell me whether you want me to:
-A) Attempt to inline the full `index.css` into `assets/css/index.css` now (it will create a large file but is possible).
-B) Stop here and let you copy images and CSS manually, then I can run a local WordPress test steps guide.
+This repository contains only the theme files (drop into `wp-content/themes/` of a WordPress install).
+
+## Project structure (high level)
+
+- `style.css` — Theme metadata and global styles entry.
+- `functions.php` — Theme setup, script/style enqueues, and helper functions.
+- `header.php`, `footer.php`, `index.php`, `single.php`, `front-page.php` — Core theme templates and entry points.
+- `page-*.php` — Custom page templates for specific pages (contact, demo, privacy, blog, etc.).
+- `template-parts/` — Reusable page sections and components (hero, features, newsletter, footer, etc.).
+- `assets/` — Static assets used by the theme:
+  - `css/` — Compiled CSS files (animations, index, etc.).
+  - `images/` — Theme imagery and icons.
+  - `js/` — JavaScript (interactive bits).
+
+> Note: The repository ships compiled assets — no build step required to use the theme.
+
+## Installation
+
+1. Copy the `skweela-wp-theme` folder into your WordPress install under `wp-content/themes/`.
+2. In the WordPress admin, go to Appearance → Themes and activate "Skweela".
+3. Create pages and choose the appropriate page templates (e.g., `Front Page`, `Contact`).
+
+Optional: If you're developing, back up files before editing. Use a child theme to preserve upstream updates.
+
+## Usage & customization
+
+- Edit template parts in `template-parts/` to adjust layout blocks (hero, features, CTA, etc.).
+- Update styles in `assets/css/index.css` or override via a child theme.
+- Replace images in `assets/images/` and update references in templates.
+
+## Contributing
+
+This theme is intended to be simple and easy to tweak. Contributions are welcome:
+
+- Bug reports or feature requests: open an issue.
+- Small fixes: submit a PR with focused changes and a short description.
+
+Please keep pull requests minimal and focused on one change at a time.
+
+## License
+
+Include your chosen license here (e.g., MIT, GPL-2.0+). If you want WordPress compatibility, GPL-2.0+ is recommended.
